@@ -1,0 +1,85 @@
+* {
+  box-sizing: border-box;
+}
+
+/*
+* --------------------------------------------------
+* reset
+* --------------------------------------------------
+*/
+
+a,
+a:not(:visited),
+a:visited {
+  text-decoration: none;
+  color: #000;
+}
+
+button {
+  padding: 8px 0px;
+  border: unset;
+}
+
+.success-text,
+.error-text {
+  margin: 4px 0px;
+}
+
+.success-text {
+  color: green;
+}
+
+.error-text {
+  color: red;
+}
+
+body {
+  margin: 0px;
+}
+
+body main {
+  max-width: 768px;
+  margin-inline: auto;
+  padding: 8px;
+}
+
+.header-main {
+  background: #184e77;
+  border-bottom: 1px solid #000;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 768px;
+  margin-inline: auto;
+  padding: 8px;
+}
+
+.header-main nav {
+  a {
+    color: #fff;
+  }
+
+  a:last-child {
+    margin-left: 12px;
+  }
+}
+
+.header-main h1 {
+  margin: 0px;
+  color: #fff;
+}
+
+/* VIEWS */
+
+.view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  a {
+    text-decoration: underline;
+  }
+}
