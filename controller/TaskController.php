@@ -48,4 +48,9 @@ class TaskController
         header("location:" . urlsite . "?page=tasks-create");
         exit;
     }
+
+    public function edit()
+    {
+        require "view/tasks/edit.php";
+    }
 }

@@ -47,16 +47,18 @@
 
 /*
 * --------------------------------------------------
-* view/tasks/create.php
+* view/tasks/create.php / edit.php
 * --------------------------------------------------
 */
 
-.task-create-container {
+.task-create-container,
+.task-edit-container {
   max-width: 425px;
   margin-inline: auto;
 }
 
-.task-create-form {
+.task-create-form,
+.task-edit-form {
   display: inline-flex;
   flex-direction: column;
   gap: 2rem;
@@ -74,6 +76,7 @@
   }
 }
 
-.new-task-field {
+.new-task-field,
+.edit-task-field {
   padding: 8px 4px;
 }

@@ -10,6 +10,8 @@
         foreach ($tasksList as $task) {
             $title = $task["title"];
             $description = $task["description"];
+            $editLink = urlsite . "/?page=tasks-edit&task=" . $task["id"];
+            $deleteLink = urlsite . "/?page=tasks-delete&task=" . $task["id"];
 
             echo "
             <div class='task-item'>
@@ -18,8 +20,8 @@
                     <p>$description</p>
                 </div>
                 <div class='task-item--actions'>
-                    <a href='#'>Edit</a>
-                    <a href='#'>Delete</a>
+                    <a href='$editLink'>Edit</a>
+                    <a href='$deleteLink'>Delete</a>
                 </div>
             </div>
         ";

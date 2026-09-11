@@ -33,7 +33,9 @@ switch ($page) {
         break;
 
     case "tasks-edit":
-        echo "task edit view";
+        require "controller/TaskController.php";
+        $tasks = new TaskController();
+        $tasks->edit();
         break;
 
     case "tasks-delete":
