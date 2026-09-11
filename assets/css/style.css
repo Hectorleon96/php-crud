@@ -26,10 +26,12 @@ button {
 }
 
 .success-text {
+  text-align: center;
   color: green;
 }
 
 .error-text {
+  text-align: center;
   color: red;
 }
 

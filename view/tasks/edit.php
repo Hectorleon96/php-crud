@@ -1,33 +1,60 @@
+<?php
+
+$title = $task["data"]["title"] ?? '';
+$description = $task["data"]["description"] ?? '';
+
+$message = $task["msg"];
+$messageType = $task["msg_type"];
+
+?>
+
 <div class="view-header">
     <h2>Edit Task</h2>
     <a href="<?php echo urlsite ?>/?page=tasks">← All Tasks</a>
 </div>
 
 <div class="task-edit-container">
-    <form
-        action="<?php echo urlsite ?>/?page=tasks-edit-action"
-        method="post"
-        class="task-edit-form">
 
-        <label for="title">
-            Title
+    <?php if ($task["data"] == null): ?>
 
-            <input
-                id="title"
-                type="text"
-                name="title"
-                class="edit-task-field">
-        </label>
+        <div>
+            <p class="<?php echo $messageType == "error"  ? 'error-text' : 'success-text' ?>">
+                <?php echo $message ?>
+            </p>
+        </div>
 
-        <label for="description">
-            Description
-            <input
-                id="description"
-                type="text"
-                name="description"
-                class="edit-task-field" />
-        </label>
+    <?php else: ?>
 
-        <button type="submit">Save</button>
-    </form>
+        <form
+            action="<?php echo urlsite ?>/?page=tasks-edit-action"
+            method="post"
+            class="task-edit-form">
+
+            <label for="title">
+                Title
+
+                <input
+                    id="title"
+                    type="text"
+                    name="title"
+                    class="edit-task-field"
+                    value="<?php echo htmlspecialchars($title) ?>">
+            </label>
+
+            <label for="description">
+                Description
+                <input
+                    id="description"
+                    type="text"
+                    name="description"
+                    class="edit-task-field"
+                    value="<?php echo htmlspecialchars($description) ?>">
+            </label>
+
+            <button type="submit">Save</button>
+        </form>
+
+
+    <?php endif; ?>
+
 </div>

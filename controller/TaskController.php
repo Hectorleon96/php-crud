@@ -51,6 +51,9 @@ class TaskController
 
     public function edit()
     {
+        $tasks = new Task();
+        $taskId = $_GET["task"];
+        $task = $tasks->getTaskById($taskId);
         require "view/tasks/edit.php";
     }
 }
