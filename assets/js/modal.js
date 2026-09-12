@@ -1,12 +1,33 @@
-export function deleteTaskModal(taskId) {
-  console.log("Delete task with id:", taskId);
-}
+const modal = document.getElementById("modal");
+const openButtons = document.querySelectorAll(".btn-open");
+const closeButton = modal?.querySelector(".btn-close");
+const modalInputId = document.getElementById("modal-task-id");
+const modalTaskTitle = document.getElementById("modal-task-title");
 
-document.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-delete-btn]");
+openButtons.forEach((boton) => {
+  boton.addEventListener("click", () => {
+    const taskId = boton.getAttribute("data-id");
+    const taskTitle = boton.getAttribute("data-title");
 
-  if (button) {
-    const taskId = button.getAttribute("data-delete-btn");
-    deleteTaskModal(taskId);
+    modalInputId.value = taskId;
+    modalTaskTitle.textContent = taskTitle;
+
+    modal.showModal();
+  });
+});
+
+closeButton?.addEventListener("click", () => {
+  modal.close();
+});
+
+modal?.addEventListener("click", (e) => {
+  const dimensions = modal.getBoundingClientRect();
+  if (
+    e.clientX < dimensions.left ||
+    e.clientX > dimensions.right ||
+    e.clientY < dimensions.top ||
+    e.clientY > dimensions.bottom
+  ) {
+    modal.close();
   }
 });

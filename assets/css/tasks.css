@@ -91,3 +91,30 @@
 * view/tasks/delete.php
 * --------------------------------------------------
 */
+
+#modal h2 {
+  margin: 8px 0px;
+}
+
+.delete-string-warning {
+  color: #ad2831;
+  font-weight: 600;
+}
+
+.delete-task-form {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+
+  button {
+    padding: 0px;
+    background-color: transparent;
+    cursor: pointer;
+  }
+
+  button:last-child {
+    color: #ad2831;
+  }
+}
