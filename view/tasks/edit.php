@@ -27,7 +27,12 @@ $msgType = $updatedMessageType ?? $messageType;
     <a href="<?php echo urlsite ?>/?page=tasks">← All Tasks</a>
 </div>
 
-<div id="message-container"></div>
+<div id="message-container"
+    <?php if ($msg && $task["data"] != null): ?>
+    data-msg="<?php echo htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'); ?>"
+    data-type="<?php echo htmlspecialchars($msgType, ENT_QUOTES, 'UTF-8'); ?>"
+    <?php endif; ?>>
+</div>
 
 <div class="task-edit-container">
 
@@ -78,15 +83,3 @@ $msgType = $updatedMessageType ?? $messageType;
 
 </div>
 
-<?php if ($msg && $task["data"] != null): ?>
-    <script type="module">
-        import {
-            renderMessage
-        } from "<?php echo urlsite; ?>/assets/js/renderMessage.js";
-
-        renderMessage(
-            "<?php echo htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'); ?>",
-            "<?php echo htmlspecialchars($msgType, ENT_QUOTES, 'UTF-8'); ?>"
-        );
-    </script>
-<?php endif; ?>

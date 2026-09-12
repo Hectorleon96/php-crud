@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/tasks.css">
     <script type="module" src="assets/js/renderMessage.js"></script>
+    <script type="module" src="assets/js/modal.js"></script>
 </head>
 
 <body>
