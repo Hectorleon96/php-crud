@@ -70,9 +70,10 @@
   }
 
   button {
-    max-width: 50%;
+    max-width: 30%;
     color: #fff;
     background-color: #333;
+    cursor: pointer;
   }
 }
 

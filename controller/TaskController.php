@@ -18,7 +18,7 @@ class TaskController
         require "view/tasks/create.php";
     }
 
-    public function createTaskAction()
+    public function createAction()
     {
         $controllerResponse = array(
             'msg' => "",
@@ -55,5 +55,35 @@ class TaskController
         $taskId = $_GET["task"];
         $task = $tasks->getTaskById($taskId);
         require "view/tasks/edit.php";
+    }
+
+    public function editAction()
+    {
+        $editActionResponse = array(
+            "msg" => null,
+            "msg_type" => "success",
+        );
+
+        $id = $_POST["id"];
+        $title = trim($_POST["title"]);
+        $description = isset($_POST["description"]) ? trim($_POST["description"]) : "";
+
+        if (!isset($id) || !isset($title)) {
+            $editActionResponse["msg"] = "Some data of the task is not found";
+            $editActionResponse["msg_type"] = "error";
+        } else {
+            $tasks = new Task();
+            $response = $tasks->editTask($id, $title, $description);
+
+            $editActionResponse["msg"] = $response["msg"] ?? "No changes made";
+
+            if ($response["updated"] == false) {
+                $editActionResponse["msg_type"] = "error";
+            }
+
+            $_SESSION["edit_task_form_response"] = $editActionResponse;
+            header("location:" . urlsite . "?page=tasks-edit&task=" . $id);
+            exit;
+        }
     }
 }

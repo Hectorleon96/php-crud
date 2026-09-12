@@ -86,4 +86,40 @@ class Task
             ]);
         }
     }
+
+    public function editTask(string $id, string $title, string $description)
+    {
+
+        $updateResponse = array(
+            "updated" => false,
+            "msg" => "",
+        );
+
+        try {
+            $query = $this->_connection->connect();
+            $response = $query->prepare(
+                "UPDATE tasks SET title = :title, description = :description WHERE id = :id"
+            );
+
+            $response->execute([
+                ":title" => $title,
+                ":description" => $description,
+                ":id" => $id,
+            ]);
+
+            $this->_connection->disconnect();
+
+            if ($response->rowCount() > 0) {
+                $updateResponse["updated"] = true;
+                $updateResponse["msg"] = "Updated successfully";
+                return $updateResponse;
+            } else {
+                $updateResponse["msg"] = "No changes were made to the task";
+                return $updateResponse;
+            }
+        } catch (PDOException $error) {
+            $updateResponse["msg"] = $error->getMessage();
+            return $updateResponse;
+        }
+    }
 }

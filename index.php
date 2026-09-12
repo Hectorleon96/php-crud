@@ -29,13 +29,19 @@ switch ($page) {
     case "tasks-create-action":
         require "controller/TaskController.php";
         $tasks = new TaskController();
-        $tasks->createTaskAction();
+        $tasks->createAction();
         break;
 
     case "tasks-edit":
         require "controller/TaskController.php";
         $tasks = new TaskController();
         $tasks->edit();
+        break;
+
+    case "tasks-edit-action":
+        require "controller/TaskController.php";
+        $tasks = new TaskController();
+        $tasks->editAction();
         break;
 
     case "tasks-delete":
