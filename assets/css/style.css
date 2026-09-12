@@ -30,6 +30,13 @@ button {
   color: green;
 }
 
+.success-text__left {
+  font-weight: 600;
+  text-align: left;
+  color: green;
+  margin-bottom: 2px;
+}
+
 .error-text {
   text-align: center;
   color: red;
@@ -46,27 +53,10 @@ body main {
 }
 
 .header-main {
+  padding: 8px;
   background: #184e77;
   border-bottom: 1px solid #000;
-}
-
-.header-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 768px;
-  margin-inline: auto;
-  padding: 8px;
-}
-
-.header-main nav {
-  a {
-    color: #fff;
-  }
-
-  a:last-child {
-    margin-left: 12px;
-  }
+  text-align: center;
 }
 
 .header-main h1 {

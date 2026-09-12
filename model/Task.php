@@ -65,25 +65,26 @@ class Task
 
             $query = $this->_connection->connect();
             $response = $query->prepare(
-                "INSERT INTO tasks (id, title, description) VALUES (:id, :title, :description);"
+                "INSERT INTO tasks (title, description) VALUES (:title, :description);"
             );
 
             $response->execute([
-                ':id' => NULL,
                 ':title' => $title,
                 ':description' => $description
             ]);
 
+            $lastId = $query->lastInsertId();
             $this->_connection->disconnect();
 
-            return array([
+            return array(
                 'created' => true,
-            ]);
+                'id' => $lastId,
+            );
         } catch (PDOException $error) {
-            return array([
+            return array(
                 'created' => false,
                 'msg' => $error->getMessage(),
-            ]);
+            );
         }
     }
 
@@ -120,6 +121,35 @@ class Task
         } catch (PDOException $error) {
             $updateResponse["msg"] = $error->getMessage();
             return $updateResponse;
+        }
+    }
+
+    public function deleteTask(string $taskId)
+    {
+
+        $deletedResponse = array(
+            "deleted" => false,
+            "msg" => "",
+        );
+
+        try {
+            $query = $this->_connection->connect();
+            $response = $query->prepare("DELETE FROM tasks WHERE id = :id");
+            $response->execute([
+                ":id" => $taskId,
+            ]);
+
+            if ($response->rowCount() > 0) {
+                $deletedResponse["deleted"] = true;
+                $deletedResponse["msg"] = "Task deleted";
+            } else {
+                $deletedResponse["msg"] = "Something went wrong deleting task";
+            }
+
+            return $deletedResponse;
+        } catch (PDOException $error) {
+            $deletedResponse["msg"] = $error->getMessage();
+            return $deletedResponse;
         }
     }
 }

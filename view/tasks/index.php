@@ -1,3 +1,18 @@
+<?php
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$sessionResponse = $_SESSION["form_response"] ?? null;
+unset($_SESSION['form_response']);
+
+$insertId = $sessionResponse["insertId"] ?? null;
+$msg = $sessionResponse["msg"] ?? null;
+$msgType = $sessionResponse["msg_type"] ?? null;
+
+?>
+
 <div class="view-header">
     <h2>All Tasks</h2>
     <a href="<?php echo urlsite ?>/?page=tasks-create">Create Task</a>
@@ -16,11 +31,23 @@
     </form>
 </dialog>
 
+<div id="message-container"
+    <?php if ($msg): ?>
+    data-msg="<?php echo htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'); ?>"
+    data-type="<?php echo htmlspecialchars($msgType, ENT_QUOTES, 'UTF-8'); ?>"
+    <?php endif; ?>>
+</div>
+
 <div class="tasks-list">
     <?php if (count($tasksList) > 0): ?>
         <?php foreach ($tasksList as $task): ?>
-            <div class="task-item">
+            <div class="task-item <?php echo $insertId == $task["id"] ? 'inserted' : '' ?>">
                 <div class="task-item--data">
+
+                    <?php if ($insertId == $task["id"]): ?>
+                        <p class="success-text__left">New</p>
+                    <?php endif ?>
+
                     <h3><?php echo htmlspecialchars($task['title']); ?></h3>
                     <p><?php echo htmlspecialchars($task['description']); ?></p>
                 </div>

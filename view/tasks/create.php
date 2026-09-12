@@ -38,7 +38,8 @@ $oldDescription = $errors['description'] ?? '';
                 type="text"
                 name="title"
                 class="new-task-field"
-                value="<?php echo $created ? '' : htmlspecialchars($oldTitle); ?>">
+                value="<?php echo $created ? '' : htmlspecialchars($oldTitle); ?>"
+                required>
         </label>
 
         <label for="description">

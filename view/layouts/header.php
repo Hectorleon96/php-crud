@@ -14,16 +14,9 @@
 <body>
 
     <header class="header-main">
-        <div class="header-content">
-            <a href="<?php echo urlsite ?>">
-                <h1>Tasks Manager</h1>
-            </a>
-
-            <nav>
-                <a href="<?php echo urlsite ?>/?page=login">Login</a>
-                <a href="<?php echo urlsite ?>/?page=tasks">Tasks</a>
-            </nav>
-        </div>
+        <a href="<?php echo urlsite ?>">
+            <h1>Tasks Manager</h1>
+        </a>
     </header>
 
     <main>

@@ -49,6 +49,10 @@
   }
 }
 
+.task-item.inserted {
+  border-left: 4px solid green;
+}
+
 /*
 * --------------------------------------------------
 * view/tasks/create.php / edit.php
